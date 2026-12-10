@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AkiMatch｜空き家・未活用不動産 投資マッチング</title>
+<style>
+:root{--bg:#fff;--bg2:#f1f6fd;--tx:#16233a;--mu:#5a6b85;--pr:#1e6fe0;--pd:#1450b0;--bd:#d6e2f3;--card:#fff;--ac:#ff8a3d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1724;--bg2:#141f31;--tx:#e6edf8;--mu:#9bb0cf;--bd:#2a3a55;--card:#182539;--pd:#6fb0ff}}
+:root[data-theme="dark"]{--bg:#0f1724;--bg2:#141f31;--tx:#e6edf8;--mu:#9bb0cf;--bd:#2a3a55;--card:#182539;--pd:#6fb0ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hiragino Sans","Noto Sans JP","PingFang SC",system-ui,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);z-index:5}
+header .w{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:800;font-size:20px;color:var(--pd)}.logo b{color:var(--ac)}
+nav{display:flex;gap:16px;font-size:14px;align-items:center}
+nav select{width:auto;padding:6px 8px;font-size:13px}
+@media(max-width:700px){nav a:not(.btn){display:none}}
+.btn{display:inline-block;background:var(--pr);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;cursor:pointer;font-size:15px}
+nav a.btn{padding:7px 14px}
+.hero{background:linear-gradient(135deg,#1450b0,#3d93ff);color:#fff;padding:54px 0 46px}
+.hero h1{font-size:clamp(26px,5vw,40px);line-height:1.35;margin:0 0 12px}
+.hero p{margin:0 0 24px;max-width:600px;opacity:.95}
+.sb{background:var(--card);color:var(--tx);border-radius:14px;padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;max-width:860px}
+@media(max-width:700px){.sb{grid-template-columns:1fr 1fr}.sb input,.sb .btn{grid-column:1/3}}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;width:100%}
+section{padding:54px 0}section.alt{background:var(--bg2)}
+h2{font-size:26px;margin:0 0 6px}.sub{color:var(--mu);margin:0 0 26px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+@media(max-width:760px){.g3,.plans{grid-template-columns:1fr!important}}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px}
+.box h3{margin:0 0 6px;font-size:17px}.box p{margin:0;color:var(--mu);font-size:14px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--pr);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.th{height:116px;display:grid;place-items:center;font-size:44px;position:relative}
+.tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 9px;border-radius:99px}
+.cb{padding:12px 14px 14px}.cb h4{margin:0 0 4px;font-size:15px;line-height:1.45}
+.pr{font-size:21px;font-weight:800;color:var(--pd)}.pr small{font-size:12px;color:var(--mu);font-weight:400}
+.yl{display:inline-block;margin-top:6px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:2px 9px;font-size:12px}
+.meta,.cnt{font-size:12px;color:var(--mu)}.cnt{font-size:14px;margin:0 0 14px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:22px}.plan.hl{border-color:var(--pr)}
+.pp{font-size:24px;font-weight:800;color:var(--pd);margin:4px 0}
+.plan ul{padding-left:18px;margin:10px 0 0;font-size:14px;color:var(--mu)}
+.note{font-size:12px;color:var(--mu);margin-top:16px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .f{grid-column:1/3}
+@media(max-width:600px){.fg{grid-template-columns:1fr}.fg .f{grid-column:1}}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}
+details{border-bottom:1px solid var(--bd);padding:12px 0}summary{cursor:pointer;font-weight:700}
+details p{color:var(--mu);margin:8px 0 0;font-size:14px}
+.ft{background:#0b1f3f;color:#cfd9ea}.ft a{color:#cfd9ea}.ft a:hover{color:#fff;text-decoration:underline}.fb{background:#123a78;padding:22px 0}.fbi{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#fff}.fbi b{font-size:18px}.fbi span{display:block;font-size:13px;opacity:.85}.fg4{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:28px;padding-top:34px;padding-bottom:26px;font-size:13px}.fg4 h5{color:#fff;margin:0 0 10px;font-size:14px}.fg4 a,.fg4 p{display:block;padding:3px 0;margin:0}.fbt{border-top:1px solid #27406b;padding:16px 18px 24px;font-size:12px;color:#93a6c6}@media(max-width:760px){.fg4{grid-template-columns:1fr 1fr}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--pd);color:#fff;padding:12px 20px;border-radius:99px;display:none;z-index:9;font-size:14px}
+.btn.o{background:transparent;color:var(--pd);border:2px solid var(--pr)}.sm{margin-top:8px;padding:6px 14px!important;font-size:13px!important}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}.tools select{width:auto}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:20;padding:16px}.md.on{display:grid}
+.mbx{background:var(--card);border-radius:16px;padding:22px;max-width:480px;width:100%;max-height:88vh;overflow:auto}.mbx h3{margin:0 0 10px}
+.bub{background:var(--pr);color:#fff;padding:8px 12px;border-radius:12px 12px 2px 12px;margin:6px 0 6px auto;max-width:85%;width:fit-content;font-size:14px}.th2{max-height:40vh;overflow:auto;margin:10px 0}
+#ct{width:100%;border-collapse:collapse;font-size:14px}#ct th{text-align:left;width:30%;color:var(--mu);font-weight:600;vertical-align:top}#ct th,#ct td{padding:10px 8px;border-bottom:1px solid var(--bd)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.g2{grid-template-columns:1fr}}
+
+:root{--hd:#1e6fe0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hd:#15407f}}
+:root[data-theme="dark"]{--hd:#15407f}
+header{background:var(--hd);color:#fff;border:0}
+header .logo{color:#fff}header .logo b{color:#ffc79e}
+header nav a:not(.btn){color:#fff;opacity:.95}
+header .btn.o{border-color:#fff;color:#fff;background:transparent}
+header nav a.btn:not(.o){background:#fff;color:#1450b0}
+.ct{text-align:center}
+.top{background:var(--bg2);padding:26px 0 8px}
+.intro{margin:0 0 14px;text-align:center;font-weight:800;font-size:clamp(17px,3vw,22px);color:var(--pd)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:8px 10px 8px 18px;max-width:880px;margin:0 auto;box-shadow:0 2px 12px rgba(20,80,176,.1)}
+.sbar input{flex:1 1 200px;border:0;background:transparent;padding:8px 4px;min-width:0}.sbar input:focus{outline:0}
+.pill{border:1px solid var(--bd);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--pd);background:var(--bg2);white-space:nowrap}
+.fp{display:none;max-width:880px;margin:10px auto 0;gap:10px;grid-template-columns:1fr 1fr}
+.fp[style*="block"]{display:grid!important}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;max-width:520px;margin:18px auto 0}
+.stats small{display:block;color:var(--mu);font-size:12px}.stats b{font-size:clamp(18px,3.4vw,26px);color:var(--pr)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 4px;font-size:12px;color:var(--mu)}
+.chip{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:3px 12px;cursor:pointer;color:var(--tx)}
+.rtabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:none}
+.rt{flex:0 0 auto;min-width:78px;text-align:center;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:8px 10px;font-size:12px;cursor:pointer;color:var(--mu)}
+.rt b{display:block;font-size:13px;color:var(--tx)}
+.rt.on{border-color:var(--pr);box-shadow:inset 0 0 0 1px var(--pr);background:var(--bg2)}
+.lst{padding-top:30px}.lhd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lhd h2{margin:0}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 18px 14px;margin:0 -18px}
+.car .card{flex:0 0 262px;scroll-snap-align:start}
+.car.wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));overflow:visible}.car.wrap .card{flex:none}
+.th{height:150px}
+.bdg{position:absolute;top:8px;left:8px;background:var(--pr);color:#fff;font-size:11px;padding:2px 9px;border-radius:6px}
+.tag{top:auto!important;bottom:8px}
+.card .pr{font-size:24px}
+.ttl{font-size:14px;line-height:1.5;margin:4px 0}.tg{display:inline-block;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;font-size:11px;padding:0 6px;color:var(--pd)}
+.how2{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.how2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.fp{grid-template-columns:1fr}}
+.hc{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:26px;box-shadow:0 4px 18px rgba(20,60,120,.06)}
+.hh2{display:flex;gap:12px;align-items:center}.hh2 h3{margin:0;font-size:18px}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--pr);color:#fff;display:grid;place-items:center;font-size:22px;flex:none}.hc.o .ic{background:var(--ac)}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0;text-align:center;font-size:13px}
+.stn{width:26px;height:26px;border-radius:50%;background:var(--pr);color:#fff;display:grid;place-items:center;margin:0 auto 6px;font-weight:700;font-size:13px}.hc.o .stn{background:var(--ac)}
+.btnw{display:block;text-align:center;border-radius:10px;padding:12px;font-weight:700;color:#fff;background:var(--pr)}.hc.o .btnw{background:var(--ac)}
+.lnk{display:block;text-align:center;color:var(--pd);font-size:13px;margin-top:10px}
+.dn{display:grid;grid-template-columns:1fr 1.6fr;gap:28px}@media(max-width:760px){.dn{grid-template-columns:1fr}}
+.sh{margin:0 0 10px;font-size:17px}.news{border-top:1px solid var(--bd);padding:12px 0;font-size:14px}.nd{font-size:12px;color:var(--mu)}
+.ntag{background:var(--pr);color:#fff;border-radius:4px;padding:0 6px;font-size:11px;margin-left:6px}
+.dt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;text-align:center}.tile small{display:block;color:var(--mu);font-size:12px;min-height:2.6em}.tile b{display:block;font-size:clamp(18px,3vw,24px);color:var(--pr)}
+.cta{background:linear-gradient(135deg,#1450b0,#2f86f0);color:#fff;text-align:center;padding:56px 0}
+.cta h2{font-size:clamp(22px,4vw,30px)}
+.cb3{display:flex;gap:18px;justify-content:center;font-size:13px;margin:14px 0 22px;flex-wrap:wrap}
+.bo{display:inline-block;background:var(--ac);color:#fff;border-radius:999px;padding:14px 34px;font-weight:700}
+.bg2{display:inline-block;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:9px 26px;margin-top:12px;font-size:14px}
+.fq{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}@media(max-width:760px){.fq{grid-template-columns:1fr}}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{list-style:none;display:flex;gap:10px;align-items:center}summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";color:var(--ac);font-weight:800}summary::after{content:"+";margin-left:auto;color:var(--mu);font-size:18px}
+details[open] summary::after{content:"\2212"}
+.fc1{background:var(--pr);color:#fff;padding:12px 16px}
+.fr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}.fr b{color:var(--pd)}
+.tel2{padding:34px 0}.tel2 b{display:block;font-size:clamp(28px,6vw,38px);color:var(--pd);letter-spacing:1px}
+.areas{background:#12315c;color:#fff;padding:38px 0}
+.ag{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}@media(max-width:760px){.ag{grid-template-columns:1fr 1fr}}
+.at{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px;cursor:pointer}.at b{display:block}.at span{font-size:11px;opacity:.75}
+.fbt2{display:block;border:1px solid #3a5a8c;border-radius:8px;padding:9px 12px!important;margin-top:8px;font-size:12px;color:#fff!important}
+.lf{display:block}
+header .btn{white-space:nowrap}header nav{gap:12px}
+@media(max-width:600px){header .w{gap:8px}header nav a.btn:not(.o){display:none}header #acc{padding:6px 12px;font-size:12px}header .logo{font-size:18px}header nav select{padding:5px 6px}}
+
+.th{height:160px;overflow:hidden}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bdg,.tag,.smp{z-index:1}
+.smp{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 9px;border-radius:6px}
+.car{align-items:stretch}
+.car .card{flex:0 0 262px;width:262px;display:flex;flex-direction:column}
+.car.wrap .card{width:auto}
+.card .cb{flex:1;display:flex;flex-direction:column}
+.card .cb .btn{margin-top:auto;align-self:flex-start}
+.card .ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+.card .loc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .yrow{min-height:32px;margin:4px 0 8px}
+
+/* ---- Zero Estate style card ---- */
+.car{gap:16px;padding:8px 18px 18px}
+.car .card{flex:0 0 272px;width:272px;border:0;border-radius:20px;box-shadow:0 4px 18px rgba(20,60,120,.14)}
+.car.wrap .card{width:auto}
+.card .th{height:196px;border-radius:20px 20px 0 0}
+.card .bdg{top:12px;left:12px;font-size:14px;font-weight:700;padding:6px 14px;border-radius:10px;background:var(--pr)}
+.card .smp{top:12px;right:12px}
+.ptab{position:absolute;left:0;bottom:0;z-index:2;background:var(--card);padding:4px 20px 0 14px;border-top-right-radius:26px;font-size:32px;font-weight:800;line-height:1.15;color:var(--pd);white-space:nowrap}
+.ptab small{font-size:14px;font-weight:700;color:var(--pd)}
+.card .cb{padding:8px 16px 14px}
+.card .ty{font-size:12px;color:var(--mu);margin:2px 0 0}
+.card .ttl{font-size:15px;font-weight:800;line-height:1.5;margin:2px 0 0;min-height:3em}
+.card .loc{margin-top:2px}
+.card .yrow{min-height:30px;margin:6px 0 4px}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--bd);margin-top:auto;padding-top:10px;font-size:12px;color:var(--mu)}
+.cf .btn.sm{margin:0;padding:5px 14px!important;align-self:auto}
+.cf .fd{white-space:nowrap}
+
+/* ---- wide layout (Zero Estate style) ---- */
+.w{max-width:1240px}
+#list{overflow-x:clip}
+#list .car{width:100vw;margin-left:calc(50% - 50vw);margin-right:0;padding:10px 0 20px 0;gap:20px;scroll-padding-left:0}
+#list .car .card{flex:0 0 clamp(270px,22vw,420px);width:clamp(270px,22vw,420px)}
+#list .car.wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));width:auto;margin:0;padding:10px 0 20px;overflow:visible}
+#list .car.wrap .card{width:auto;flex:none}
+.car .card .th{height:auto;aspect-ratio:1.46/1}
+.car .card .ptab{font-size:clamp(30px,2.6vw,42px);padding:6px 24px 0 18px;border-top-right-radius:30px}
+.car .card .ptab small{font-size:clamp(14px,1.1vw,18px)}
+.car .card .ttl{font-size:clamp(15px,1.25vw,18px)}
+.car .card .cb{padding:10px 20px 16px}
+.sbar{max-width:1140px}.fp{max-width:1140px}
+.rtabs{justify-content:center}
+@media(max-width:700px){#list .car .card{flex-basis:78vw;width:78vw}#list .car{padding-left:18px;gap:14px}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#top">Aki<b>Match</b></a>
+<nav><a href="#list" data-k="n2"></a><a href="#how" data-k="n1"></a><a href="#price" data-k="n3"></a><a href="#faq" data-k="n4"></a>
+<select id="lg" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh">中文</option></select>
+<a class="btn o" id="acc" onclick="openAuth()"></a><a class="btn" href="#post" data-k="n5"></a></nav></div></header>
+
+<div class="top" id="top"><div class="w">
+<p class="intro" data-k="h1"></p>
+<div class="sbar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;color:var(--mu)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" data-p="phq"><a class="pill" onclick="toggleF()" data-k="sf"></a><a class="pill" href="#areas" data-k="sm"></a></div>
+<div class="fp" id="fp"><select id="ty"></select><select id="pf"></select></div>
+<div class="stats" id="stats"></div>
+<div class="chips" id="chips"></div>
+<div class="rtabs" id="rtabs"></div>
+</div></div>
+
+<section id="list" class="lst"><div class="w">
+<div class="lhd"><h2 data-k="lh"></h2><div class="tools"><select id="so"></select><select id="cu"></select></div></div>
+<p class="note" data-k="ls" style="margin:0 0 4px"></p><p class="note" data-k="cun" style="margin:0 0 8px"></p>
+<p class="cnt" id="cnt"></p>
+<div class="car" id="grid"></div>
+<div style="text-align:center;margin-top:14px"><a class="btn" id="more" onclick="more()"></a></div></div></section>
+
+<section class="alt" id="how"><div class="w"><h2 class="ct" data-k="hu"></h2><p class="sub ct" data-k="hus"></p>
+<div class="how2">
+<div class="hc"><div class="hh2"><div class="ic">🏠</div><div><h3 data-k="a0h"></h3><div class="meta" data-k="a0s"></div></div></div>
+<div class="st3"><div><div class="stn">1</div><b data-k="a1t"></b><div class="meta" data-k="a1d"></div></div><div><div class="stn">2</div><b data-k="a2t"></b><div class="meta" data-k="a2d"></div></div><div><div class="stn">3</div><b data-k="a3t"></b><div class="meta" data-k="a3d"></div></div></div>
+<a class="btnw" href="#post" data-k="bA"></a><a class="lnk" href="#price" data-k="dtl"></a></div>
+<div class="hc o"><div class="hh2"><div class="ic">🔍</div><div><h3 data-k="b0h"></h3><div class="meta" data-k="b0s"></div></div></div>
+<div class="st3"><div><div class="stn">1</div><b data-k="b1t"></b><div class="meta" data-k="b1d"></div></div><div><div class="stn">2</div><b data-k="b2t"></b><div class="meta" data-k="b2d"></div></div><div><div class="stn">3</div><b data-k="b3t"></b><div class="meta" data-k="b3d"></div></div></div>
+<a class="btnw" href="#list" data-k="bB"></a><a class="lnk" href="#faq" data-k="dtl"></a></div>
+</div></div></section>
+
+<section id="data"><div class="w"><div class="dn">
+<div><h3 class="sh" data-k="nh"></h3><div class="news"><div class="nd">2026/12/03 <span class="ntag" data-k="nwt"></span></div><div data-k="nw1"></div></div></div>
+<div><h3 class="sh" data-k="dh"></h3><div class="dt">
+<div class="tile"><small data-k="dl1"></small><b data-k="dv1"></b></div>
+<div class="tile"><small data-k="dl2"></small><b data-k="dv2"></b></div>
+<div class="tile"><small data-k="dl3"></small><b data-k="dv3"></b></div></div>
+<p class="note" data-k="dn3" style="margin:8px 0 0"></p><p class="note" data-k="ds" style="margin:2px 0 0"></p></div>
+</div></div></section>
+<section class="alt" id="price"><div class="w"><h2 data-k="ph"></h2><p class="sub" data-k="pst"></p>
+<div class="plans">
+<div class="plan"><b data-k="pl1"></b><div class="pp" data-k="pp1"></div><div class="meta" data-k="pm1"></div><ul><li data-k="p1a"></li><li data-k="p1b"></li><li data-k="p1c"></li></ul></div>
+<div class="plan hl"><b data-k="pl2"></b><div class="pp" data-k="pp2"></div><div class="meta" data-k="pm2"></div><ul><li data-k="p2a"></li><li data-k="p2b"></li><li data-k="p2c"></li></ul></div>
+<div class="plan"><b data-k="pl3"></b><div class="pp" data-k="pp3"></div><div class="meta" data-k="pm3"></div><ul><li data-k="p3a"></li><li data-k="p3b"></li><li data-k="p3c"></li></ul></div></div>
+<p class="note" data-k="pn"></p></div></section><section id="urgent"><div class="w"><h2 data-k="kh"></h2><p class="sub" data-k="ks"></p><div class="g2"><div class="box"><h3 data-k="k1h"></h3><p data-k="k1p"></p><a class="btn sm" data-k="k1b" onclick="openInq('k1')"></a></div><div class="box"><h3 data-k="k2h"></h3><p data-k="k2p"></p><a class="btn sm" data-k="k2b" onclick="openInq('k2')"></a></div></div></div></section>
+<section class="cta"><div class="w"><h2 data-k="ch2" style="color:#fff"></h2><p data-k="cs2" style="max-width:640px;margin:8px auto 0;opacity:.95"></p>
+<div class="cb3"><span data-k="cc1"></span><span data-k="cc2"></span><span data-k="cc3"></span></div>
+<a class="bo" href="#post" data-k="cb1"></a><br><a class="bg2" href="#how" data-k="cb2"></a></div></section>
+<section id="post"><div class="w"><h2 data-k="gh"></h2><p class="sub" data-k="gs"></p>
+<div class="box"><div class="fg">
+<div><label data-k="f1"></label><input id="ln" data-p="ph1"></div>
+<div><label data-k="f2"></label><input id="lc" data-p="ph2"></div>
+<div><label data-k="f3"></label><select id="pt"></select></div>
+<div><label data-k="f4"></label><input id="lp" type="number" min="0" data-p="ph4" oninput="upd()"><div class="meta" id="lh"></div></div>
+<div class="f"><label data-k="fp"></label><input id="lt" type="tel"></div>
+<div class="f"><label data-k="f5"></label><textarea id="ld" rows="3" data-p="ph5"></textarea></div>
+<div class="f"><label data-k="fph"></label><input id="lf" type="file" accept="image/jpeg,image/png,image/webp"><div class="meta" data-k="fphn"></div></div>
+<div class="f"><label data-k="f6"></label><select id="hw" onchange="upd()"></select></div>
+<div class="f"><label><input id="ng" type="checkbox" style="width:auto"> <span data-k="f7"></span></label></div>
+<div class="f" id="consw" style="display:none"><label style="font-weight:400"><input id="cons" type="checkbox" style="width:auto"> <span id="constx"></span></label></div>
+<div class="f"><a class="btn" data-k="sub" onclick="postL()"></a></div></div></div></div></section>
+<section id="faq"><div class="w"><h2 class="ct" data-k="fh"></h2><p class="sub"></p>
+<div class="fq"><div>
+<details><summary data-k="q1"></summary><p data-k="a1"></p></details>
+<details><summary data-k="q2"></summary><p data-k="a2"></p></details>
+<details><summary data-k="q3"></summary><p data-k="a3"></p></details>
+<details><summary data-k="q4"></summary><p data-k="a4"></p></details></div>
+<div class="box" style="padding:0;overflow:hidden"><div class="fc1"><b data-k="fcard"></b></div><div style="padding:16px">
+<div class="fr"><span data-k="pl1"></span><b data-k="pp1"></b></div>
+<div class="fr"><span data-k="pl2"></span><b data-k="pp2"></b></div>
+<div class="fr"><span data-k="pl3"></span><b data-k="pp3"></b></div>
+<a class="btn sm" href="#price" data-k="fbtn" style="margin-top:14px"></a></div></div></div></div></section>
+<section class="tel2"><div class="w ct"><div class="meta" data-k="tel"></div><b id="tel1"></b><div class="meta" id="tel2"></div></div></section>
+<section class="areas" id="areas"><div class="w"><h3 style="margin:0 0 4px;font-size:18px" data-k="ah2"></h3><p style="margin:0 0 16px;font-size:13px;opacity:.8" data-k="as2"></p><div class="ag" id="ag"></div></div></section>
+<footer class="ft"><div class="w fg4" id="fcols"></div><div class="w fbt" data-k="ft"></div></footer>
+<div class="md" id="md" onclick="if(event.target==this)cl()"><div class="mbx" id="mbx"></div></div>
+<div id="toast"></div>
+
+<script>
+var L='ja';
+var T={
+ja:{b4:'1,000万円〜',q4:'おまかせプランの費用はいつ発生しますか？',a4:'取引が完了し、名義変更が終わった時点でのお支払いです。成約しなければ費用は発生しません。登記や書類取得の実費は別途かかります。',f6:'お手放しの方法',f7:'価格は応相談にする',hw:['自分で買主を探す（ご自身で進める）','事務局におまかせ（サポート）','不動産会社に買い取ってほしい','費用を払ってでも引き取ってほしい'],so0:'新着順',so1:'価格が安い順',so2:'価格が高い順',so3:'利回りが高い順',cu0:'日本円（JPY）',cu1:'米ドル（USD）',cu2:'人民元（CNY）',cun:'※ 為替は参考の固定レート（1ドル＝150円、1元＝21円）です。',login:'ログイン／登録',lo:'ログアウト',mbt:'メッセージ',kh:'お急ぎの方・買取のご相談',ks:'買い手を待たず、すぐに手放したい方はこちら。',k1h:'業者買取（スピード重視）',k1p:'不動産会社が直接買い取り、最短での現金化を目指します。内見対応や買い手探しは不要です。',k1b:'業者買取を相談する',k2h:'有償買取（費用を払ってでも手放したい）',k2p:'管理費や税負担が重い物件を、費用をお支払いいただく形で引き取ります。まず状況をお聞かせください。',k2b:'有償買取を相談する',fn:'お名前',fc:'連絡先（メール／WeChat／LINE）',fa:'物件の所在地・種別',fm:'ご状況・ご希望',fs:'相談を送信',dm2:'デモのため送信されません（実運用では運営会社に届きます）',ah:'会員登録／ログイン',an:'お名前',ae:'メールアドレス',apw:'パスワード',ago:'登録して続ける',aok:'ようこそ、',ano:'※ デモ：パスワードは保存されず、情報はこの端末内にのみ保存されます。',mph:'メッセージを入力',ms:'送信',mn:'まだメッセージはありません。',mnl:'メッセージには会員登録が必要です。',mnt:'※ デモ：この端末内にのみ保存され、出品者へは送信されません。',ch:'運営会社',chs:'本サイトはグローエンス株式会社が運営します。',cl:['会社名','代表者','所在地','電話','メール','設立','資本金','免許','営業時間'],cv:['グローエンス株式会社','代表取締役 越智 友久','〒169-0075 東京都新宿区高田馬場1-28-7 高田馬場ヒルサイドパレス409','03-6821-1692','info@gloens.com','2020年1月23日','750万円','宅地建物取引業免許 東京都知事(1)第110991号','10:00〜18:30（定休日：水・日・祝）'],n1:'使い方',n2:'物件を探す',n3:'料金',n4:'FAQ',n5:'物件を掲載',
+h1:'眠っている不動産を、投資家の手へ。',hp:'空き家・空き地・使われていない建物を、個人投資家と直接つなぐマーケット。価格は0円から自由に設定でき、日本在住でなくても購入できます。',
+phq:'エリア・キーワード（例：長野、古民家）',ta:'種別すべて',pa:'価格すべて',b0:'0円のみ',b1:'〜100万円',b2:'〜500万円',b3:'〜1,000万円',sb:'検索',
+ih:'個人投資家のための物件マーケット',is:'小口から始められる、割安な不動産に特化しています。',
+i1h:'利回りで比較',i1p:'想定家賃から算出した表面利回りを物件ごとに表示。投資判断に必要な数字をひと目で確認できます。',
+i2h:'海外在住・外国籍でも購入可能',i2p:'日本語・英語・中国語で掲載・問い合わせ・サポートに対応。海外からの購入手続きも支援します。',
+i3h:'直接交渉で割安に',i3p:'売主と直接やり取りするので、仲介コストを抑え、条件交渉もしやすくなります。',
+hh:'3ステップで直接取引',hs:'仲介を挟まず、持ち主と購入者が直接やり取りできます。',
+s1h:'無料で掲載・閲覧',s1p:'売主は写真と説明、希望価格（0円もOK）を登録。掲載から90日間は無料です。',
+s2h:'メッセージで直接交渉',s2p:'質問・内見・価格交渉は当事者同士で。言語はサイト上の翻訳で補えます。',
+s3h:'必要なときだけサポート',s3p:'契約書作成・登記・重要事項説明などは有料サポートで安心。自力で完結してもOKです。',
+lh:'掲載中の物件',ls:'※ 表示は全てサンプルデータです。',cnt:'件の物件',free:'掲載無料 残り',day:'日',yl:'表面利回り',z:'無償譲渡',none:'該当する物件がありません。',
+ph:'料金のしくみ',pst:'基本は自分で取引。困ったときだけサポートを追加できます。',
+pl1:'ご自身で進める',pp1:'0円 / 90日間',pm1:'1物件のみ無料。延長は90日ごとに11,000円（税込）',p1a:'取得希望者への対応はご自身で',p1b:'条件調整・契約・名義変更もご自身で手配',p1c:'不動産取引に慣れた方向け',
+pl2:'おまかせプラン',pp2:'298,000円',pm2:'1,000万円未満の物件・取引完了時のみ（税込）',p2a:'希望者への対応を事務局が代行',p2b:'契約手続きのご案内・名義変更の手配',p2c:'成約しなければ費用は発生しません',
+pl3:'1,000万円以上の物件',pp3:'個別見積',pm3:'価格帯に応じた料金を別途設定',p3a:'おまかせプランと同等のサポート',p3b:'媒介の場合は宅建業法の報酬規定に従います',p3c:'まずはご相談ください',
+pn:'※ 金額は仮の設定です。登記・書類取得などの実費は別途かかり、所有権移転登記の費用は取得側の負担を想定しています。成約前に取り下げた場合、おまかせプランの費用は発生しません。サポート・媒介業務は宅建業法に沿った体制で提供する想定です。',
+gh:'物件を掲載する',gs:'3分で登録。まずは無料で始められます。',f1:'物件名',f2:'所在地',f3:'種別',f4:'希望価格（円）',f5:'物件の説明',
+ph1:'例：築80年の古民家',ph2:'例：長野県松本市',ph4:'0円でも自由に設定できます',ph5:'状態・想定家賃・譲渡の理由など',sub:'無料で掲載する',demo:'デモのため送信はされません',
+fh:'よくある質問',q1:'0円以外の価格も付けられますか？',a1:'はい。0円の無償譲渡から、投資向けの売却価格まで自由に設定できます。',
+q2:'外国籍・海外在住でも購入できますか？',a2:'購入自体は可能です。送金・登記・税務など海外ならではの手続きは、サポートプランで案内します。',
+q3:'掲載は本当に無料ですか？',a3:'はい。初回の1物件は90日間無料です。延長は90日ごとに11,000円（税込）です。',
+ft:'© AkiMatch（仮称）｜サンプルサイト。利回りは目安であり、収益を保証するものではありません。',
+ty:['古民家','空き家','土地','店舗・ビル','山林・農地']},
+en:{b4:'¥10M and up',q4:'When is the full-support fee charged?',a4:'Only when the deal is completed and title transfer is done. No fee if the deal does not close. Registration and document costs are separate.',f6:'How do you want to let go of it?',f7:'Price negotiable',hw:['Find a buyer myself','Full support from the team','Ask a company to buy it','Pay to have it taken over'],so0:'Newest',so1:'Price: low to high',so2:'Price: high to low',so3:'Yield: high to low',cu0:'Japanese yen (JPY)',cu1:'US dollar (USD)',cu2:'Chinese yuan (CNY)',cun:'* Converted at fixed reference rates (US$1 = ¥150, CN¥1 = ¥21).',login:'Log in / Sign up',lo:'Log out',mbt:'Message',kh:'Need a quick exit? Sell to a buyer',ks:'For owners who want to let go right away, without waiting for a buyer.',k1h:'Sale to a company (fast)',k1p:'A real estate company buys directly, aiming for the quickest cash. No viewings and no hunt for a buyer.',k1b:'Ask about a company purchase',k2h:'Paid takeover (you pay to offload)',k2p:'For properties whose upkeep and taxes weigh heavily: we take them over in return for a fee. Tell us your situation first.',k2b:'Ask about a paid takeover',fn:'Name',fc:'Contact (email / WeChat / LINE)',fa:'Property location and type',fm:'Your situation and wishes',fs:'Send inquiry',dm2:'Demo only: nothing is sent (in production it reaches the operator)',ah:'Sign up / Log in',an:'Name',ae:'Email',apw:'Password',ago:'Sign up and continue',aok:'Welcome, ',ano:'* Demo: passwords are not stored; details stay on this device only.',mph:'Type a message',ms:'Send',mn:'No messages yet.',mnl:'Sign up to send messages.',mnt:'* Demo: saved on this device only and not sent to the seller.',ch:'Operator',chs:'This site is operated by Gloens Co., Ltd.',cl:['Company','Representative','Address','Phone','Email','Established','Capital','License','Hours'],cv:['Gloens Co., Ltd. (グローエンス株式会社)','Tomohisa Ochi, Representative Director (越智 友久)','409 Takadanobaba Hillside Palace, 1-28-7 Takadanobaba, Shinjuku-ku, Tokyo 169-0075','+81 3-6821-1692','info@gloens.com','January 23, 2020','¥7.5 million','Real Estate Broker License: Tokyo Governor (1) No. 110991','10:00–18:30 (closed Wed, Sun, public holidays)'],n1:'How it works',n2:'Browse',n3:'Pricing',n4:'FAQ',n5:'List a property',
+h1:'Put dormant real estate in investors’ hands.',hp:'A marketplace connecting individual investors directly with vacant houses, land and unused buildings in Japan. Set any price from ¥0, and buy from anywhere in the world.',
+phq:'Area or keyword (e.g. Nagano, farmhouse)',ta:'All types',pa:'Any price',b0:'¥0 only',b1:'Up to ¥1M',b2:'Up to ¥5M',b3:'Up to ¥10M',sb:'Search',
+ih:'A property market built for individual investors',is:'Focused on low-priced real estate you can start small with.',
+i1h:'Compare by yield',i1p:'Every listing shows a gross yield estimated from expected rent, so key numbers are visible at a glance.',
+i2h:'Open to non-residents and foreign buyers',i2p:'Listings, inquiries and support are available in Japanese, English and Chinese, with help for purchases from abroad.',
+i3h:'Lower costs through direct deals',i3p:'Talk straight to the seller, cut intermediary costs and negotiate terms more freely.',
+hh:'Direct deals in 3 steps',hs:'No middleman needed. Owners and buyers deal directly.',
+s1h:'List or browse for free',s1p:'Sellers post photos, a description and an asking price (¥0 is fine). Listing is free for the first 90 days.',
+s2h:'Negotiate by message',s2p:'Questions, viewings and price talks happen between the two parties, with on-site translation to bridge languages.',
+s3h:'Add support only when needed',s3p:'Paid support covers contracts, registration and disclosures. Or close the deal on your own.',
+lh:'Current listings',ls:'* All listings shown are sample data.',cnt:' properties',free:'Free listing: ',day:' days left',yl:'Gross yield',z:'Free transfer',none:'No matching properties.',
+ph:'How pricing works',pst:'Deal directly by default. Add support only when you need it.',
+pl1:'Self-service',pp1:'¥0 / 90 days',pm1:'One property free. Extend for ¥11,000 per 90 days (tax incl.)',p1a:'You handle buyer communication',p1b:'You arrange terms, contract and title transfer',p1c:'For those used to property deals',
+pl2:'Full support',pp2:'¥298,000',pm2:'Properties under ¥10M. Paid only when the deal completes (tax incl.)',p2a:'Our team handles inquiries for you',p2b:'Guidance on contracts and title transfer arrangements',p2c:'No fee if the deal does not close',
+pl3:'Properties ¥10M and up',pp3:'Custom quote',pm3:'Pricing set separately by price range',p3a:'Support comparable to the full plan',p3b:'Brokerage follows the fee rules of Japan’s Real Estate Brokerage Act',p3c:'Contact us first',
+pn:'* Amounts are placeholders. Registration and document costs are separate; the title transfer registration fee is assumed to be borne by the buyer. No full-support fee applies if a listing is withdrawn before closing.',
+gh:'List your property',gs:'Takes about 3 minutes. Free to start.',f1:'Property name',f2:'Location',f3:'Type',f4:'Asking price (JPY)',f5:'Description',
+ph1:'e.g. 80-year-old farmhouse',ph2:'e.g. Matsumoto, Nagano',ph4:'Any amount, including 0',ph5:'Condition, expected rent, reason for selling…',sub:'List for free',demo:'Demo only: nothing is sent',
+fh:'FAQ',q1:'Can I set a price other than ¥0?',a1:'Yes. Choose any price, from a free transfer to an investment-grade asking price.',
+q2:'Can foreign nationals or overseas residents buy?',a2:'Yes. The support plan guides you through remittance, registration and tax steps specific to overseas buyers.',
+q3:'Is listing really free?',a3:'Yes. The first property is free for 90 days. Extensions are ¥11,000 per 90 days (tax incl.).',
+ft:'© AkiMatch (working name) | Sample site. Yields are estimates and do not guarantee returns.',
+ty:['Farmhouse','Vacant house','Land','Shop / building','Forest / farmland']},
+zh:{b4:'1,000万日元以上',q4:'托管方案的费用何时产生？',a4:'仅在交易完成且过户办理完毕时支付。未成交则不收费。登记与文件的实际费用另计。',f6:'希望如何处置房产？',f7:'价格面议',hw:['自己寻找买家','委托事务局全程协助','希望公司收购','愿付费转让'],so0:'最新发布',so1:'价格从低到高',so2:'价格从高到低',so3:'收益率从高到低',cu0:'日元（JPY）',cu1:'美元（USD）',cu2:'人民币（CNY）',cun:'※ 汇率为参考固定值（1美元＝150日元，1元＝21日元）。',login:'登录／注册',lo:'退出登录',mbt:'留言',kh:'急需脱手？收购咨询',ks:'不想等买家、想尽快出手的房主请看这里。',k1h:'中介公司收购（速度优先）',k1p:'由不动产公司直接收购，力求最快变现，无需看房和寻找买家。',k1b:'咨询公司收购',k2h:'有偿收购（付费也要转让）',k2p:'管理费和税负沉重的房产，可在您支付费用的前提下接手。请先告诉我们您的情况。',k2b:'咨询有偿收购',fn:'姓名',fc:'联系方式（邮箱／微信／LINE）',fa:'房产所在地与类型',fm:'您的情况与期望',fs:'提交咨询',dm2:'仅为演示，不会提交（实际运营中将送达运营公司）',ah:'注册／登录',an:'姓名',ae:'邮箱',apw:'密码',ago:'注册并继续',aok:'欢迎，',ano:'※ 演示：不保存密码，信息仅保存在本设备。',mph:'输入留言',ms:'发送',mn:'暂无留言。',mnl:'发送留言需要先注册。',mnt:'※ 演示：仅保存在本设备，不会发送给卖家。',ch:'运营公司',chs:'本网站由グローエンス株式会社运营。',cl:['公司名称','代表人','地址','电话','邮箱','成立日期','注册资本','许可证','营业时间'],cv:['グローエンス株式会社（Gloens Co., Ltd.）','代表董事 越智 友久','〒169-0075 东京都新宿区高田马场1-28-7 高田马场Hillside Palace 409','03-6821-1692','info@gloens.com','2020年1月23日','750万日元','宅地建物交易业许可 东京都知事(1)第110991号','10:00–18:30（周三、周日、节假日休息）'],n1:'使用流程',n2:'浏览房源',n3:'费用',n4:'常见问题',n5:'发布房源',
+h1:'让沉睡的不动产，走到投资人手中。',hp:'直接连接个人投资者与日本空置房屋、土地和闲置建筑的交易平台。价格可从0日元起自由设定，海外买家也能购买。',
+phq:'地区或关键词（例：长野、古民家）',ta:'全部类型',pa:'全部价格',b0:'仅0日元',b1:'100万日元以下',b2:'500万日元以下',b3:'1,000万日元以下',sb:'搜索',
+ih:'专为个人投资者打造的房源市场',is:'专注低价不动产，小额也能起步。',
+i1h:'用收益率比较',i1p:'每个房源按预估租金显示表面收益率，关键数字一目了然。',
+i2h:'外籍、海外居住者也可购买',i2p:'支持日语、英语、中文的发布、咨询与服务，并协助海外买家办理购买手续。',
+i3h:'直接谈判，成本更低',i3p:'直接与卖家沟通，省去中介费用，条件也更容易协商。',
+hh:'三步完成直接交易',hs:'无需中介，房主与买家直接沟通。',
+s1h:'免费发布与浏览',s1p:'卖家上传照片、说明和期望价格（0日元也可以）。发布后90天内免费。',
+s2h:'消息直接谈判',s2p:'咨询、看房、议价均由双方直接进行，站内翻译帮助跨越语言障碍。',
+s3h:'需要时再选服务',s3p:'合同、登记、重要事项说明等可选付费服务，也可以自行完成交易。',
+lh:'在售房源',ls:'※ 以下均为示例数据。',cnt:' 个房源',free:'免费发布剩余 ',day:' 天',yl:'表面收益率',z:'免费转让',none:'没有符合条件的房源。',
+ph:'费用说明',pst:'默认直接交易，需要时再追加服务。',
+pl1:'自行办理',pp1:'0日元 / 90天',pm1:'限1个房源免费。每延长90天11,000日元（含税）',p1a:'自行应对意向买家',p1b:'条件协商、签约、过户均自行安排',p1c:'适合熟悉不动产交易的人',
+pl2:'全程托管方案',pp2:'298,000日元',pm2:'1,000万日元以下房源，成交时才收费（含税）',p2a:'由我方代为应对意向买家',p2b:'协助合同手续与过户安排',p2c:'未成交则不收费',
+pl3:'1,000万日元以上房源',pp3:'单独报价',pm3:'按价格区间另行设定',p3a:'提供与托管方案同等的服务',p3b:'居间业务依据《宅地建物交易业法》的报酬规定',p3c:'请先咨询',
+pn:'※ 金额为暂定。登记及文件办理的实际费用另计，所有权转移登记费用预计由买方承担。成交前撤下房源，不产生托管费用。',
+gh:'发布房源',gs:'约3分钟即可登记，免费开始。',f1:'房源名称',f2:'所在地',f3:'类型',f4:'期望价格（日元）',f5:'房源说明',
+ph1:'例：有80年历史的古民家',ph2:'例：长野县松本市',ph4:'可自由设定，0日元也可以',ph5:'状况、预估租金、转让原因等',sub:'免费发布',demo:'仅为演示，不会提交',
+fh:'常见问题',q1:'可以设置0日元以外的价格吗？',a1:'可以。从免费转让到投资级售价，均可自由设定。',
+q2:'外籍或海外居住者可以购买吗？',a2:'可以。汇款、登记、税务等海外买家特有的手续，可通过服务方案获得指导。',
+q3:'发布真的免费吗？',a3:'是的。首个房源免费发布90天，延期每90天11,000日元（含税）。',
+ft:'© AkiMatch（暂定名）｜示例网站。收益率仅供参考，不保证收益。',
+ty:['古民家','空置房屋','土地','商铺·楼宇','山林·农地']}};
+Object.assign(T.ja,{"sf": "条件を絞る", "sm": "エリアから探す", "st1": "掲載物件数（サンプル）", "su1": "件", "st2": "対応言語", "sv2": "3言語", "st3": "無料掲載期間", "sv3": "90日", "st4": "運営", "sv4": "宅建業者", "rc": "おすすめの条件", "cy": "利回りが高い順", "rall": "全国", "bd": "募集中", "more": "もっと見る", "less": "閉じる", "hu": "AkiMatchの使い方", "hus": "手放したい人と、活かしたい人を、3ステップでつなぎます。", "a0h": "物件をあげたい・売りたい方へ", "a0s": "掲載無料・最短3分で登録", "a1t": "会員登録・物件入力", "a1d": "写真と希望価格（0円もOK）", "a2t": "プランを選ぶ", "a2d": "ご自身で進める／おまかせ", "a3t": "掲載開始", "a3d": "希望者からメッセージが届く", "b0h": "物件がほしい・買いたい方へ", "b0s": "0円から。海外在住でも購入可能（日・英・中対応）", "b1t": "物件を探す", "b1d": "0円〜投資向けまで検索", "b2t": "メッセージで問い合わせ", "b2d": "条件を直接やり取り", "b3t": "契約・取得", "b3d": "必要ならサポートを追加", "bA": "物件を登録する", "bB": "物件を探す", "dtl": "詳しい流れを見る", "nh": "お知らせ", "nwt": "お知らせ", "nw1": "AkiMatch（試作版）の公開準備を進めています。", "dh": "データで見る空き家問題", "dl1": "全国の空き家", "dv1": "900万戸", "dl2": "空き家率", "dv2": "13.8%", "dl3": "使われていない空き家※", "dv3": "385万戸", "dn3": "※賃貸用・売却用・別荘などを除く空き家", "ds": "出典：総務省「令和5年住宅・土地統計調査」", "ch2": "使われていない不動産はありませんか？", "cs2": "固定資産税、管理の手間、近隣への気がかり。たった3分の登録で、次の持ち主が見つかるかもしれません。", "cc1": "掲載無料", "cc2": "最短3分", "cc3": "全国対応", "cb1": "無料で物件を登録する", "cb2": "サービスの詳細を見る", "fcard": "料金のめやす", "fbtn": "料金の詳細を見る", "tel": "電話でのお問い合わせ", "ah2": "地域から物件を探す", "as2": "全国の空き家・空き地を地域別に探せます"});
+Object.assign(T.en,{"sf": "Filters", "sm": "By area", "st1": "Listings (sample)", "su1": " listings", "st2": "Languages", "sv2": "3 languages", "st3": "Free listing", "sv3": "90 days", "st4": "Operator", "sv4": "Licensed broker", "rc": "Popular filters", "cy": "Highest yield", "rall": "All Japan", "bd": "Open", "more": "Show more", "less": "Show less", "hu": "How AkiMatch works", "hus": "We connect people who want to let go with people who can put property to use, in 3 steps.", "a0h": "For owners who want to give away or sell", "a0s": "Free to list. Register in about 3 minutes", "a1t": "Sign up and enter details", "a1d": "Photos and asking price (¥0 is fine)", "a2t": "Choose a plan", "a2d": "Self-service or full support", "a3t": "Go live", "a3d": "Interested buyers message you", "b0h": "For buyers and investors", "b0s": "From ¥0. Buy from abroad too (JA / EN / ZH)", "b1t": "Search", "b1d": "From ¥0 to investment-grade", "b2t": "Message the owner", "b2d": "Negotiate directly", "b3t": "Contract", "b3d": "Add support if needed", "bA": "List a property", "bB": "Browse properties", "dtl": "See how it works", "nh": "News", "nwt": "News", "nw1": "We are preparing the AkiMatch launch (prototype).", "dh": "Vacant houses in numbers", "dl1": "Vacant homes in Japan", "dv1": "9.0 million", "dl2": "Vacancy rate", "dv2": "13.8%", "dl3": "Unused vacant homes*", "dv3": "3.85 million", "dn3": "* Excluding rental, for-sale and second homes", "ds": "Source: Ministry of Internal Affairs and Communications, 2023 Housing and Land Survey", "ch2": "Have an unused property?", "cs2": "Property tax, upkeep, worries about the neighbors. Register in about 3 minutes and you may find the next owner.", "cc1": "Free to list", "cc2": "About 3 min", "cc3": "Nationwide", "cb1": "List for free", "cb2": "See the service details", "fcard": "Pricing at a glance", "fbtn": "See pricing details", "tel": "Call us", "ah2": "Find by area", "as2": "Browse vacant houses and land across Japan by region"});
+Object.assign(T.zh,{"sf": "筛选条件", "sm": "按地区", "st1": "房源数（示例）", "su1": " 个", "st2": "支持语言", "sv2": "3种语言", "st3": "免费发布", "sv3": "90天", "st4": "运营方", "sv4": "持牌中介", "rc": "热门条件", "cy": "收益率优先", "rall": "全国", "bd": "招募中", "more": "查看更多", "less": "收起", "hu": "AkiMatch 使用方法", "hus": "三步连接想转让的人与能盘活的人。", "a0h": "想转让、出售房产的您", "a0s": "免费发布，约3分钟完成登记", "a1t": "注册并填写信息", "a1d": "照片与期望价格（0日元也可）", "a2t": "选择方案", "a2d": "自行办理或全程托管", "a3t": "开始发布", "a3d": "意向买家会给您留言", "b0h": "想购买、投资房产的您", "b0s": "0日元起，海外居住也可购买（日/英/中）", "b1t": "搜索房源", "b1d": "从0日元到投资级", "b2t": "留言咨询", "b2d": "直接协商条件", "b3t": "签约", "b3d": "需要时追加服务", "bA": "发布房源", "bB": "浏览房源", "dtl": "查看详细流程", "nh": "公告", "nwt": "公告", "nw1": "AkiMatch（试作版）正在准备上线。", "dh": "数据看空置房问题", "dl1": "日本全国空置房", "dv1": "900万套", "dl2": "空置率", "dv2": "13.8%", "dl3": "无人使用的空置房※", "dv3": "385万套", "dn3": "※不含出租、待售及别墅等", "ds": "来源：日本总务省《令和5年住宅·土地统计调查》", "ch2": "您有闲置的房产吗？", "cs2": "固定资产税、管理的麻烦、对邻居的担心……只需约3分钟登记，也许就能找到下一位房主。", "cc1": "免费发布", "cc2": "最快3分钟", "cc3": "全国可办", "cb1": "免费发布房源", "cb2": "查看服务详情", "fcard": "费用一览", "fbtn": "查看费用详情", "tel": "电话咨询", "ah2": "按地区找房", "as2": "按地区浏览全国的空置房屋和土地"});
+Object.assign(T.ja,{"smp": "サンプル", "fph": "物件の写真（任意・1枚）", "fphn": "JPG・PNG・WebP。大きい画像は自動で縮小されます。", "ls": "※「サンプル」と表示された物件は、デモ用のダミーデータです。", "st1": "掲載物件数（サンプル含む）", "ph2": "例：長野県松本市（都道府県から入力）"});
+Object.assign(T.en,{"smp": "Sample", "fph": "Property photo (optional, 1 image)", "fphn": "JPG, PNG or WebP. Large images are resized automatically.", "ls": "* Listings marked \"Sample\" are dummy data for demonstration.", "st1": "Listings (incl. samples)"});
+Object.assign(T.zh,{"smp": "示例", "fph": "房源照片（可选，1张）", "fphn": "JPG、PNG或WebP，大图会自动缩小。", "ls": "※标有“示例”的房源为演示用虚拟数据。", "st1": "房源数（含示例）"});
+var D=[
+["築80年の囲炉裏のある古民家","80-year-old farmhouse with a hearth","有地炉的80年古民家","長野県松本市","Matsumoto, Nagano","长野县松本市",0,0,0,"🏡","#d4e4fa",3],
+["海まで徒歩3分の平屋","Single-storey home, 3 min to the sea","距海3分钟步行的平房","千葉県館山市","Tateyama, Chiba","千叶县馆山",1,1800000,10.0,"🌊","#cde4f4",2],
+["駅近の元商店ビル","Former shop building near station","车站附近的旧商铺楼","群馬県桐生市","Kiryu, Gunma","群马县桐生",3,12500000,9.6,"🏢","#dde3f2",2],
+["家庭菜園付きの農地","Farmland with kitchen garden","带菜园的农地","山形県鶴岡市","Tsuruoka, Yamagata","山形县鹤冈",4,0,0,"🌾","#d9ecee",1],
+["旧旅館（温泉引込み済）","Former inn with hot spring access","旧旅馆（已接入温泉）","栃木県那須町","Nasu, Tochigi","栃木县那须",3,38000000,7.2,"♨️","#e3d9f2",2],
+["造成済みの住宅用地80坪","Graded residential lot, 264 m²","已整地住宅用地264㎡","北海道旭川市","Asahikawa, Hokkaido","北海道旭川",2,600000,0,"🌲","#d3e8e0",0],
+["2階建て空き家・要リフォーム","Two-storey house, needs renovation","两层空房，需翻修","兵庫県丹波市","Tamba, Hyogo","兵库县丹波",1,0,0,"🏠","#dfe3f7",6],
+["山あいの別荘用地","Mountain villa plot","山间别墅用地","山梨県北杜市","Hokuto, Yamanashi","山梨县北杜",2,4200000,0,"⛰️","#d3dff0",3]];
+D.forEach(function(d,i){d.id=i;d.key=String(i);d.sample=true});
+D[0].photo='img/s1.jpg';D[1].photo='img/s3.jpg';D[6].photo='img/s2.jpg';
+var SAMPLE=D.slice();
+
+var PREFS=[['北海道'],['青森','岩手','宮城','秋田','山形','福島'],['茨城','栃木','群馬','埼玉','千葉','東京','神奈川'],['新潟','長野','山梨'],['富山','石川','福井'],['静岡','愛知','岐阜','三重'],['滋賀','京都','大阪','兵庫','奈良','和歌山'],['鳥取','島根','岡山','広島','山口'],['徳島','香川','愛媛','高知'],['福岡','佐賀','長崎','熊本','大分','宮崎','鹿児島','沖縄']];
+function regionOf(x){x=x||'';for(var r=0;r<PREFS.length;r++)for(var q=0;q<PREFS[r].length;q++)if(x.indexOf(PREFS[r][q])>-1)return r;return -1}
+var KE=['minka','akiya','land','building','forest'],KEM=['🏡','🏠','🌲','🏢','🌾'],KBG=['#d4e4fa','#cde4f4','#d3e8e0','#dde3f2','#d9ecee'];
+function okPhoto(u){return typeof u==='string'&&(/^img\/s\d+\.jpg$/.test(u)||u.indexOf(CFG.url+'/storage/v1/object/public/listing-photos/')===0)}
+async function loadL(){if(!live())return;try{var r=await fetch(CFG.url+'/rest/v1/listings?status=eq.published&order=created_at.desc&limit=100&select=id,title_ja,title_en,title_zh,city,pref,kind,price_jpy,yield_pct,photo_url,free_until,created_at',{headers:H()});if(!r.ok)return;var a=await r.json();
+ var real=a.map(function(x){var ki=Math.max(0,KE.indexOf(x.kind)),loc=(x.pref||'')+(x.city||''),d=[x.title_ja,x.title_en||x.title_ja,x.title_zh||x.title_ja,loc,loc,loc,ki,Number(x.price_jpy)||0,Number(x.yield_pct)||0,KEM[ki],KBG[ki],regionOf(loc)];d.key=String(x.id);d.photo=x.photo_url||'';d.date=x.created_at;d.days=x.free_until?Math.ceil((new Date(x.free_until)-Date.now())/864e5):0;return d});
+ D=real.concat(SAMPLE);D.forEach(function(d,i){d.id=i});renderTop();render()}catch(e){}}
+async function upPhoto(file){if(file.size>15*1024*1024)throw new Error('file too large');
+ var bmp=await createImageBitmap(file),sc=Math.min(1,1280/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ var blob=await new Promise(function(res){c.toBlob(res,'image/jpeg',0.85)});if(!blob||blob.size>3*1024*1024)throw new Error('image too large');
+ var ur=await fetch(CFG.url+'/auth/v1/user',{headers:H(U.tok)});if(!ur.ok)throw new Error('auth '+ur.status);var uid=(await ur.json()).id;
+ var path=uid+'/'+Date.now()+'.jpg';
+ var r=await fetch(CFG.url+'/storage/v1/object/listing-photos/'+path,{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+U.tok,'Content-Type':'image/jpeg'},body:blob});
+ if(!r.ok)throw new Error('upload '+r.status);return CFG.url+'/storage/v1/object/public/listing-photos/'+path}
+function yen(p){if(L=='en')return '¥'+p.toLocaleString();if(p==0)return L=='ja'?'0円':'0日元';var u=L=='ja'?'万円':'万日元';return p>=10000?(p/10000).toLocaleString()+u:p+(L=='ja'?'円':'日元')}
+function band(p){return p===0?'0':p<=1000000?'1':p<=5000000?'2':p<=10000000?'3':'4'}
+function $(i){return document.getElementById(i)}
+function opts(el,first,arr,vals){el.innerHTML='<option value="">'+first+'</option>'+arr.map(function(a,i){return '<option value="'+(vals?vals[i]:i)+'">'+a+'</option>'}).join('')}
+function render(){
+ var t=T[L],i=L=='ja'?0:L=='en'?1:2,q=$('q').value.trim().toLowerCase(),ty=$('ty').value,b=$('pf').value;
+ var r=D.filter(function(d){return(!q||(d.slice(0,6).join(' ')+t.ty[d[6]]).toLowerCase().indexOf(q)>-1)&&(ty===''||d[6]==ty)&&(b===''||band(d[7])===b)&&(RG===''||String(d[11])===RG)});
+ var s=$('so').value;if(s)r.sort(function(a,b){return s=='pa'?a[7]-b[7]:s=='pd'?b[7]-a[7]:b[8]-a[8]});$('cnt').textContent=r.length+t.cnt;
+ $('grid').innerHTML=r.map(function(d,k){var n=d.sample?20+k*9:d.days,im=d[9]+(okPhoto(d.photo)?'<img src="'+esc(d.photo)+'" alt="" loading="lazy" onerror="this.remove()">':''),pz=price(d[7]),m=/^(.*?)(円|日元)$/.exec(pz);if(m)pz=m[1]+'<small>'+m[2]+'</small>';
+  var dt=d.date||new Date(Date.now()-(k*2+1)*864e5);dt=new Date(dt);var ds=dt.getFullYear()+'/'+(dt.getMonth()+1)+'/'+dt.getDate();
+  return '<div class="card"><div class="th" style="background:'+d[10]+'">'+im+'<span class="bdg">'+t.bd+'</span>'+(d.sample?'<span class="smp">'+t.smp+'</span>':'')+'<div class="ptab">'+pz+'</div></div><div class="cb"><div class="ty">'+t.ty[d[6]]+(d[7]===0?'・'+t.z:'')+'</div><div class="ttl">'+esc(d[i])+'</div><div class="meta loc">'+esc(d[3+i])+'</div><div class="yrow">'+(d[8]?'<span class="yl">'+t.yl+' '+d[8].toFixed(1)+'%</span>':'')+'</div><div class="cf"><span class="fd">'+(n>0?t.free+n+t.day:ds)+'</span><a class="btn o sm" onclick="openMsg(\''+d.key+'\')">'+t.mbt+'</a></div></div></div>'}).join('')||'<p>'+t.none+'</p>'}
+function apply(){
+ var t=T[L];document.documentElement.lang=L=='zh'?'zh-CN':L;
+ document.querySelectorAll('[data-k]').forEach(function(e){e.textContent=t[e.dataset.k]});
+ document.querySelectorAll('[data-p]').forEach(function(e){e.placeholder=t[e.dataset.p]});
+ var ty=$('ty').value,pf=$('pf').value;
+ opts($('ty'),t.ta,t.ty);opts($('pf'),t.pa,[t.b0,t.b1,t.b2,t.b3,t.b4],['0','1','2','3','4']);$('ty').value=ty;$('pf').value=pf;
+ $('pt').innerHTML=t.ty.map(function(a){return '<option>'+a+'</option>'}).join('');
+ $('hw').innerHTML=t.hw.map(function(a){return '<option>'+a+'</option>'}).join('');
+ var so=$('so').value,cu=$('cu').value;opts($('so'),t.so0,[t.so1,t.so2,t.so3],['pa','pd','y']);opts($('cu'),t.cu0,[t.cu1,t.cu2],['usd','cny']);$('so').value=so;$('cu').value=cu;
+ $('acc').textContent=U?U.n:t.login;renderFoot();renderTop();upd();render()}
+function toast(m){var e=$('toast');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none'},6000)}
+var R={usd:1/150,cny:1/21};
+function price(p){var c=$('cu').value;if(!c||p===0)return yen(p);return (c=='usd'?'US$':'CN¥')+Math.round(p*R[c]).toLocaleString()+' <small>('+yen(p)+')</small>'}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var U=ld('am_u',null),PM=null;
+function mo(h){$('mbx').innerHTML=h;$('md').classList.add('on')}
+function cl(){$('md').classList.remove('on')}
+function nm(d){return d[L=='ja'?0:L=='en'?1:2]}
+var CFG={url:'https://vgmkofwcdtoujbgdeedd.supabase.co',key:'sb_publishable_zCbe7CRFdQZV6oHJ_ceafw__S-sqssh'};
+function live(){return !!CFG.url}
+function H(tok){var h={'apikey':CFG.key,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;else if(CFG.key.indexOf('sb_')!==0)h.Authorization='Bearer '+CFG.key;return h}
+T.ja.err='通信に失敗しました。時間をおいて再度お試しください。';T.en.err='Request failed. Please try again later.';T.zh.err='提交失败，请稍后再试。';
+T.ja.lg='ログイン';T.en.lg='Log in';T.zh.lg='登录';
+T.ja.chk='確認メールを送信しました。リンクで認証後、ログインしてください。';T.en.chk='Confirmation email sent. Verify via the link, then log in.';T.zh.chk='确认邮件已发送，请点击链接验证后登录。';
+T.ja.sent='送信しました。担当より連絡します。';T.en.sent='Sent. We will get back to you.';T.zh.sent='已提交，我们会尽快联系您。';
+function openAuth(){var t=T[L];if(U){mo('<h3>'+esc(U.n)+'</h3><p class="meta">'+esc(U.e)+'</p><a class="btn sm" onclick="logout()">'+t.lo+'</a>');return}
+ mo('<h3>'+t.ah+'</h3><div class="fg"><div class="f"><label>'+t.an+'</label><input id="a1"></div><div class="f"><label>'+t.ae+'</label><input id="a2" type="email"></div><div class="f"><label>'+t.apw+'</label><input id="a3" type="password"></div><div class="f"><a class="btn" onclick="reg()">'+t.ago+'</a> <a class="btn o" onclick="login()">'+t.lg+'</a></div></div>'+(live()?'':'<p class="note">'+t.ano+'</p>'))}
+function done(){cl();sv('am_u',U);apply();toast(T[L].aok+U.n);if(PM!==null){var i=PM;PM=null;openMsg(i)}}
+async function reg(){var n=$('a1').value.trim(),e=$('a2').value.trim(),p=$('a3').value;if(!n||e.indexOf('@')<1){toast('!');return}
+ if(!live()){U={n:n,e:e};done();return}
+ if(p.length<8){toast('8+');return}
+ try{var r=await fetch(CFG.url+'/auth/v1/signup',{method:'POST',headers:H(),body:JSON.stringify({email:e,password:p,data:{name:n}})});var j=await r.json();if(!r.ok)throw new Error(r.status+' '+(typeof j!=='undefined'?JSON.stringify(j):'').slice(0,160));
+  if(!j.access_token){cl();toast(T[L].chk);return}U={n:n,e:e,tok:j.access_token};done()}catch(x){toast(T[L].err+' ['+((x&&x.message)||'')+']')}}
+async function login(){if(!live()){toast(T[L].ano);return}var e=$('a2').value.trim(),p=$('a3').value;
+ try{var r=await fetch(CFG.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:e,password:p})});var j=await r.json();if(!r.ok)throw new Error(r.status+' '+(typeof j!=='undefined'?JSON.stringify(j):'').slice(0,160));
+  var m=j.user&&j.user.user_metadata;U={n:(m&&m.name)||e,e:e,tok:j.access_token};done()}catch(x){toast(T[L].err+' ['+((x&&x.message)||'')+']')}}
+function logout(){U=null;try{localStorage.removeItem('am_u')}catch(e){}cl();apply()}
+async function openMsg(k){var t=T[L],d=D.filter(function(x){return x.key===String(k)})[0];if(!d)return;if(!U||(live()&&!U.tok)){PM=k;toast(t.mnl);openAuth();return}
+ var m=[];if(live()){try{var r=await fetch(CFG.url+'/rest/v1/messages?listing_key=eq.'+encodeURIComponent(d.key)+'&order=created_at.asc&select=body',{headers:H(U.tok)});m=(await r.json()).map(function(x){return x.body})}catch(x){m=[]}}else m=ld('am_m'+d.key,[]);
+ mo('<h3>'+esc(nm(d))+'</h3><div class="th2">'+(m.map(function(x){return '<div class="bub">'+esc(x)+'</div>'}).join('')||'<p class="meta">'+t.mn+'</p>')+'</div><textarea id="mt" rows="2" placeholder="'+t.mph+'"></textarea><a class="btn sm" onclick="sendM(\''+d.key+'\')">'+t.ms+'</a>'+(live()?'':'<p class="note">'+t.mnt+'</p>'))}
+async function sendM(k){var i=k,v=$('mt').value.trim();if(!v)return;
+ if(live()){try{var r=await fetch(CFG.url+'/rest/v1/messages',{method:'POST',headers:Object.assign(H(U.tok),{Prefer:'return=minimal'}),body:JSON.stringify({listing_key:String(k),body:v})});if(!r.ok)throw new Error(r.status+' '+(typeof j!=='undefined'?JSON.stringify(j):'').slice(0,160))}catch(x){toast(T[L].err+' ['+((x&&x.message)||'')+']');return}}
+ else{var m=ld('am_m'+k,[]);m.push(v);sv('am_m'+k,m)}
+ openMsg(k)}
+function openInq(k){var t=T[L];mo('<h3>'+t[k+'h']+'</h3><div class="fg"><div class="f"><label>'+t.fn+'</label><input id="i1"></div><div class="f"><label>'+t.fc+'</label><input id="i2"></div><div class="f"><label>'+t.fp+'</label><input id="i5" type="tel"></div><div class="f"><label>'+t.fa+'</label><input id="i3"></div><div class="f"><label>'+t.fm+'</label><textarea id="i4" rows="3"></textarea></div><div class="f"><a class="btn" onclick="subm(\''+k+'\')">'+t.fs+'</a></div></div>')}
+async function subm(k){var n=$('i1').value.trim(),c=$('i2').value.trim();if(!n||!c){toast('!');return}
+ if(!live()){cl();toast(T[L].dm2);return}
+ try{var r=await fetch(CFG.url+'/rest/v1/inquiries',{method:'POST',headers:Object.assign(H(),{Prefer:'return=minimal'}),body:JSON.stringify({kind:k=='k1'?'company_purchase':'paid_takeover',name:n,contact:c,address:$('i3').value.trim(),phone:$('i5').value.trim(),message:$('i4').value.trim(),lang:L})});if(!r.ok)throw new Error(r.status+' '+(typeof j!=='undefined'?JSON.stringify(j):'').slice(0,160));cl();toast(T[L].sent)}catch(x){toast(T[L].err+' ['+((x&&x.message)||'')+']')}}
+
+var RG='';
+var RN={"ja": ["北海道", "東北", "関東", "甲信越", "北陸", "東海", "近畿", "中国", "四国", "九州・沖縄"], "en": ["Hokkaido", "Tohoku", "Kanto", "Koshinetsu", "Hokuriku", "Tokai", "Kinki", "Chugoku", "Shikoku", "Kyushu / Okinawa"], "zh": ["北海道", "东北", "关东", "甲信越", "北陆", "东海", "近畿", "中国", "四国", "九州·冲绳"]};
+var RP={"ja": ["北海道", "青森・岩手・宮城・秋田・山形・福島", "茨城・栃木・群馬・埼玉・千葉・東京・神奈川", "新潟・長野・山梨", "富山・石川・福井", "静岡・愛知・岐阜・三重", "滋賀・京都・大阪・兵庫・奈良・和歌山", "鳥取・島根・岡山・広島・山口", "徳島・香川・愛媛・高知", "福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄"], "en": ["Hokkaido", "Aomori, Iwate, Miyagi, Akita, Yamagata, Fukushima", "Ibaraki, Tochigi, Gunma, Saitama, Chiba, Tokyo, Kanagawa", "Niigata, Nagano, Yamanashi", "Toyama, Ishikawa, Fukui", "Shizuoka, Aichi, Gifu, Mie", "Shiga, Kyoto, Osaka, Hyogo, Nara, Wakayama", "Tottori, Shimane, Okayama, Hiroshima, Yamaguchi", "Tokushima, Kagawa, Ehime, Kochi", "Fukuoka, Saga, Nagasaki, Kumamoto, Oita, Miyazaki, Kagoshima, Okinawa"], "zh": ["北海道", "青森·岩手·宫城·秋田·山形·福岛", "茨城·栃木·群马·埼玉·千叶·东京·神奈川", "新潟·长野·山梨", "富山·石川·福井", "静冈·爱知·岐阜·三重", "滋贺·京都·大阪·兵库·奈良·和歌山", "鸟取·岛根·冈山·广岛·山口", "德岛·香川·爱媛·高知", "福冈·佐贺·长崎·熊本·大分·宫崎·鹿儿岛·冲绳"]};
+var FT={"ja": {"d": "空き家・未活用不動産を、個人投資家へ直接つなぐマッチングサイト。", "b1": "空き家・土地を掲載する", "b2": "投資向け物件を探す", "c": ["サービス", "物件を探す・登録する", "運営会社"], "l1": ["使い方", "料金のしくみ", "買取のご相談", "よくある質問"], "l2": ["物件を探す", "物件を掲載する", "地域から探す"]}, "en": {"d": "A marketplace connecting individual investors directly with vacant and unused real estate in Japan.", "b1": "List a vacant house or land", "b2": "Find investment properties", "c": ["Service", "Browse / List", "Operator"], "l1": ["How it works", "Pricing", "Sell to a company", "FAQ"], "l2": ["Browse properties", "List a property", "Find by area"]}, "zh": {"d": "直接连接个人投资者与日本空置、闲置不动产的交易平台。", "b1": "发布空置房屋/土地", "b2": "寻找投资房源", "c": ["服务", "找房 / 发布", "运营公司"], "l1": ["使用方法", "费用", "收购咨询", "常见问题"], "l2": ["浏览房源", "发布房源", "按地区找房"]}};
+function renderTop(){var t=T[L],R=RN[L],P=RP[L],cnt=R.map(function(){return 0});D.forEach(function(d){if(d[11]>=0)cnt[d[11]]++});
+ $('rtabs').innerHTML='<div class="rt'+(RG===''?' on':'')+'" onclick="setRg(\'\')"><b>'+t.rall+'</b>('+D.length+')</div>'+R.map(function(n,k){return '<div class="rt'+(RG===String(k)?' on':'')+'" onclick="setRg(\''+k+'\')"><b>'+n+'</b>('+cnt[k]+')</div>'}).join('');
+ $('stats').innerHTML=[[t.st1,D.length+t.su1],[t.st3,t.sv3]].map(function(x){return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join('');
+ $('chips').innerHTML='<span>'+t.rc+'</span>'+[['p0',t.b0],['p1',t.b1],['t0',t.ty[0]],['t2',t.ty[2]],['t4',t.ty[4]],['y',t.cy]].map(function(x){return '<span class="chip" onclick="chip(\''+x[0]+'\')">'+x[1]+'</span>'}).join('');
+ $('ag').innerHTML=R.map(function(n,k){return '<div class="at" onclick="setRg(\''+k+'\',1)"><b>'+n+'</b></div>'}).join('');
+ $('tel1').textContent=t.cv[3];$('tel2').textContent=t.cv[8];
+ $('more').textContent=$('grid').classList.contains('wrap')?t.less:t.more}
+function setRg(k,go){RG=k;renderTop();render();if(go)$('list').scrollIntoView({behavior:'smooth'})}
+function chip(k){$('ty').value='';$('pf').value='';$('so').value='';if(k=='p0')$('pf').value='0';else if(k=='p1')$('pf').value='1';else if(k=='y')$('so').value='y';else $('ty').value=k.slice(1);render();$('list').scrollIntoView({behavior:'smooth'})}
+function toggleF(){var f=$('fp');f.style.display=f.style.display=='block'?'none':'block'}
+function more(){$('grid').classList.toggle('wrap');renderTop()}
+function renderFoot(){var t=T[L],f=FT[L];
+ var a1=[['#how',f.l1[0]],['#price',f.l1[1]],['#urgent',f.l1[2]],['#faq',f.l1[3]]].map(function(x){return '<a href="'+x[0]+'">'+x[1]+'</a>'}).join('');
+ var a2=[['#list',f.l2[0]],['#post',f.l2[1]],['#areas',f.l2[2]]].map(function(x){return '<a href="'+x[0]+'">'+x[1]+'</a>'}).join('');
+ $('fcols').innerHTML='<div><div class="logo" style="color:#fff">Aki<b>Match</b></div><p style="margin-top:8px">'+f.d+'</p><a class="fbt2" href="#post">'+f.b1+'</a><a class="fbt2" href="#list">'+f.b2+'</a></div><div><h5>'+f.c[0]+'</h5>'+a1+'</div><div><h5>'+f.c[1]+'</h5>'+a2+'</div><div><h5>'+f.c[2]+'</h5><p>'+t.cv[0]+'</p><p>'+t.cv[2]+'</p><p>'+t.cv[3]+'</p><p><a href="mailto:'+t.cv[4]+'">'+t.cv[4]+'</a></p><p>'+t.cv[7]+'</p></div>'}
+
+T.ja.ctg='無償譲渡（贈与契約）として扱います。受け取る側に贈与税・不動産取得税がかかる場合があります。';T.en.ctg='Treated as a free transfer (gift contract). The recipient may owe gift tax and real estate acquisition tax.';T.zh.ctg='按无偿转让（赠与合同）处理。接收方可能需要缴纳赠与税和不动产取得税。';
+T.ja.cts='売買契約として扱います。';T.en.cts='Treated as a sale contract.';T.zh.cts='按买卖合同处理。';
+T.ja.consS='おまかせプランの内容（希望者への対応・契約手続きの案内・名義変更の手配）と料金（298,000円・税込、取引完了時のみ。登記・書類取得の実費は別）の説明を受け、了承しました。';T.en.consS='I have read and agree to the full-support scope (handling inquiries, contract guidance, title transfer arrangements) and the fee (¥298,000 tax incl., charged only on completion; registration and document costs separate).';T.zh.consS='我已了解并同意全程托管方案的内容（应对意向买家、合同手续指引、过户安排）及费用（298,000日元含税，仅在成交时收取；登记与文件实际费用另计）。';
+T.ja.consL='おまかせプランの内容、および1,000万円以上の物件は個別見積となること、報酬は事前に書面で合意のうえ決定されることを了承しました。';T.en.consL='I understand the full-support scope, that properties of ¥10M and up are quoted individually, and that fees are set by prior written agreement.';T.zh.consL='我已了解托管方案内容，1,000万日元以上房源需单独报价，且报酬须事先书面约定。';
+T.ja.needc='おまかせプランの内容・料金への同意が必要です。';T.en.needc='Please agree to the full-support scope and fee.';T.zh.needc='请先同意托管方案的内容与费用。';
+T.ja.lneed='物件の掲載には会員登録が必要です。';T.en.lneed='Sign up to list a property.';T.zh.lneed='发布房源需要先注册。';
+T.ja.lok='掲載を受け付けました。確認後に公開されます。';T.en.lok='Received. It will be published after review.';T.zh.lok='已收到，审核后发布。';
+T.ja.fp='電話番号（任意）';T.en.fp='Phone number (optional)';T.zh.fp='电话号码（可选）';
+function upd(){var t=T[L],pv=$('lp').value,v=pv===''?null:+pv,hi=$('hw').selectedIndex;
+ $('lh').textContent=v===null?'':v===0?t.ctg:t.cts;
+ $('consw').style.display=hi==1?'block':'none';$('constx').textContent=(v!==null&&v>=10000000)?t.consL:t.consS}
+async function postL(){var t=T[L],n=$('ln').value.trim(),pv=$('lp').value;if(!n||pv===''){toast('!');return}
+ var hi=$('hw').selectedIndex;if(hi==2||hi==3){openInq(hi==2?'k1':'k2');return}
+ if(hi==1&&!$('cons').checked){toast(t.needc);return}
+ if(!live()){toast(t.demo);return}
+ if(!U||!U.tok){PM=null;toast(t.lneed);openAuth();return}
+ var price=Math.max(0,Math.round(+pv)),sup=hi==1,
+ b={title_ja:n,city:$('lc').value.trim(),description:$('ld').value.trim(),kind:['minka','akiya','land','building','forest'][$('pt').selectedIndex],price_jpy:price,price_mode:$('ng').checked?'negotiable':'fixed',handling_plan:sup?'support':'self',contract_type:price===0?'gift':'sale',contact_phone:$('lt').value.trim()};
+ if(sup){b.fee_basis='support_plan_v1';b.fee_agreed_at=new Date().toISOString();if(price<10000000)b.fee_agreed_jpy=298000}
+ var pf=$('lf').files[0];if(pf){try{b.photo_url=await upPhoto(pf)}catch(x){toast(t.err+' ['+((x&&x.message)||'photo')+']');return}}
+ try{var r=await fetch(CFG.url+'/rest/v1/listings',{method:'POST',headers:Object.assign(H(U.tok),{Prefer:'return=minimal'}),body:JSON.stringify(b)});if(!r.ok)throw new Error(r.status+' '+(typeof j!=='undefined'?JSON.stringify(j):'').slice(0,160));toast(t.lok)}catch(x){toast(t.err+' ['+((x&&x.message)||'')+']')}}
+$('lg').addEventListener('change',function(){L=this.value;apply()});
+['q','ty','pf','so','cu'].forEach(function(i){$(i).addEventListener('input',render)});
+apply();loadL();
+</script>
+</body>
+</html>
